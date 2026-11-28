@@ -151,11 +151,28 @@ methodology documents is an illustrative proposal, not the shipped database.
 
 ## Versions
 
-The collection database was PostgreSQL 16.14 with pgvector 0.8.0 (measured
-2026-08-03). Older documents stating 16.10 or pgvector 0.5.0 are corrected
-or superseded. Restoring the power-user dump requires a PostgreSQL 16+
-environment with pgvector; the dump's own source versions were not re-read in
-this unit.
+The release was dumped from **PostgreSQL 16.10**. The published archive's
+own `dump.toc` records "Dumped from database version: 16.10" and "Dumped by
+pg_dump version: 16.10", archive created 2025-09-29, format CUSTOM, and the
+`.dump` member's header carries the same two version strings (bounded range
+read of the official Zenodo ZIP, 2026-11-28; see
+[pr-review-corrections.md](pr-review-corrections.md#release-postgresql-version--f25-04)).
+The **16.14** value is a later observation: the same server, upgraded, as
+measured in a read-only session on 2026-08-03. It is not the release's
+version, and an earlier revision of this page that called the 16.10
+statements wrong has been reversed.
+
+The release-time **pgvector** version is **unverified** from the artifact:
+the archive records a `vector` extension entry but no version. pgvector 0.8.0
+is a 2026-08-03 server observation; the packaging-time schema report
+(`work-logs/11-packaging-the-release/schema_analysis_report.md`, generated
+2025-09-29 on the source database) also lists v0.8.0, which corroborates but
+does not verify the dumped extension version. Older documents stating
+pgvector 0.5.0 describe an earlier development environment.
+
+Restoring the power-user dump requires PostgreSQL 16 or newer with the
+pgvector extension available. The documented restore commands have not been
+test-restored.
 
 ## Citation classes
 

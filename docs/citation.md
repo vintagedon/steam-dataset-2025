@@ -342,7 +342,7 @@ Current release includes four official packages (sizes verified against the Zeno
 - **Reviews:** 1,048,148 reviews in a bounded per-application sample
 - **Temporal Coverage:** release dates as recorded by Steam (1969–9998 incl. sentinel values; filter explicitly)
 - **Vector Embeddings:** 1024-dimensional BGE-M3 embeddings
-- **Database Technology:** PostgreSQL 16.14 with pgvector 0.8.0 (collection database, measured 2026-08-03)
+- **Database Technology:** PostgreSQL with pgvector; the release dump was produced from PostgreSQL 16.10 (per the archive's `dump.toc`, 2025-09-29). The server was later measured at 16.14 with pgvector 0.8.0 on 2026-08-03; the archive does not record the release-time pgvector version
 
 **Quality Metrics:**
 

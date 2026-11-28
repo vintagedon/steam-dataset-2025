@@ -49,7 +49,7 @@ This data dictionary serves as the definitive technical reference for the Steam 
 
 **What's Covered:**
 
-- Complete PostgreSQL 16.10 schema with all tables, columns, and constraints
+- Complete PostgreSQL 16.10 schema with all tables, columns, and constraints (16.10 is the version the release dump was produced from, per the archive's `dump.toc`)
 - JSONB nested structure specifications with field-level documentation
 - Vector embedding columns (1024-dimensional BGE-M3 embeddings)
 - Materialized analytical columns for platform support, pricing, and requirements
@@ -66,7 +66,7 @@ This data dictionary serves as the definitive technical reference for the Steam 
 
 ## **1.4 Overview**
 
-The Steam Dataset 2025 employs a hybrid schema architecture combining normalized relational tables for structured metadata with JSONB columns for complex nested data preservation. Vector embeddings enable semantic search capabilities, while materialized columns provide query-optimized access to frequently analyzed attributes. This data dictionary documents the complete schema as implemented in the production PostgreSQL 16.10 database, following the structure defined in `/scripts/04-postgres_schema_design/schema.sql` and extended through materialization phases.
+The Steam Dataset 2025 employs a hybrid schema architecture combining normalized relational tables for structured metadata with JSONB columns for complex nested data preservation. Vector embeddings enable semantic search capabilities, while materialized columns provide query-optimized access to frequently analyzed attributes. This data dictionary documents the complete schema as implemented in the production PostgreSQL 16.10 database (the version the release dump was produced from), following the structure defined in `/scripts/04-postgres_schema_design/schema.sql` and extended through materialization phases.
 
 ---
 
@@ -85,8 +85,8 @@ This section maps the data dictionary's integration with other dataset component
 
 ## **2.2 External Dependencies**
 
-- **[PostgreSQL 16.10](https://www.postgresql.org/docs/16/)** - Core database engine with JSONB and array support
-- **[pgvector v0.8.0](https://github.com/pgvector/pgvector)** - Extension enabling vector operations and HNSW indexing
+- **[PostgreSQL 16.10](https://www.postgresql.org/docs/16/)** - Core database engine with JSONB and array support (release dump source version per the archive's `dump.toc`)
+- **[pgvector](https://github.com/pgvector/pgvector)** - Extension enabling vector operations and HNSW indexing (version 0.8.0 per the 2025-09-29 packaging-time report; the release archive does not record it)
 - **[Steam Web API](https://steamcommunity.com/dev)** - Official Valve API providing all source data
 - **[BGE-M3 Embeddings](https://huggingface.co/BAAI/bge-m3)** - 1024-dimensional multilingual embedding model
 
@@ -104,7 +104,7 @@ The database relies on the following PostgreSQL extensions:
 
 | Extension | Version | Purpose |
 |-----------|---------|---------|
-| `pgvector` | 0.8.0 | Enables vector data type and similarity search operations |
+| `pgvector` | 0.8.0 (packaging-time report; not recorded in the release archive) | Enables vector data type and similarity search operations |
 
 ### Custom Data Types (ENUM)
 
@@ -1068,11 +1068,11 @@ This section provides comprehensive information about document creation, revisio
 **Primary Author:** VintageDon ([GitHub Profile](https://github.com/vintagedon))  
 **AI Assistance:** Claude 3.5 Sonnet (claude-sonnet-4-20250514)  
 **Methodology:** Request-Analyze-Verify-Generate-Validate (RAVGV) collaborative approach  
-**Quality Assurance:** All schema definitions validated against production PostgreSQL 16.10 database and cross-referenced with implementation scripts
+**Quality Assurance:** All schema definitions validated against the production PostgreSQL 16.10 database (the version the release was dumped from) and cross-referenced with implementation scripts
 
 ## **6.3 Technical Notes**
 
-- **Schema Version:** Based on PostgreSQL 16.10 production database
+- **Schema Version:** Based on the PostgreSQL 16.10 production database from which the release dump was produced
 - **Last Schema Update:** Phase 9 - PC Requirements Materialization (September 2025)
 - **Validation Sources:**
   - `/scripts/04-postgres_schema_design/schema.sql` - Base schema definition

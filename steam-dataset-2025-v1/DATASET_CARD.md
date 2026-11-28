@@ -219,7 +219,7 @@ The Steam Dataset 2025 was created to address critical gaps in existing gaming d
 **Collection Infrastructure**:
 
 - Platform: Proxmox Astronomy Lab enterprise virtualization
-- Database: PostgreSQL (collection database 16.14, measured 2026-08-03) on proj-pgsql01 (Intel i9-13900H, 32GB RAM, Samsung PM983 NVMe)
+- Database: PostgreSQL 16.10 at release (the dump archive's `dump.toc`, 2025-09-29; the server was later upgraded and measured 16.14 on 2026-08-03) on proj-pgsql01 (Intel i9-13900H, 32GB RAM, Samsung PM983 NVMe)
 - GPU: NVIDIA A4000 on proj-gpu01 for embedding generation
 - Storage: 21GB total (data + HNSW indexes)
 

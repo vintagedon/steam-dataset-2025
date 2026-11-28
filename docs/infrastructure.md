@@ -112,7 +112,7 @@ This section documents the complete software stack configuration, emphasizing Po
 |---------------|-------------|------------------------|
 | Operating System | Ubuntu 24.04 LTS | Long-term support for stability |
 | Kernel | 6.8+ (Ubuntu default) | Modern io_uring support |
-| PostgreSQL | 16.14 | Collection database version (measured 2026-08-03); any 16.x environment suffices for analysis |
+| PostgreSQL | 16.10 at release | The release was dumped from 16.10 (archive `dump.toc`, 2025-09-29); the server was later upgraded and measured 16.14 on 2026-08-03. Restoring needs PostgreSQL 16 or newer |
 | Python Environment | 3.9+ | Data processing and analytics |
 
 ## 3.2 PostgreSQL Configuration

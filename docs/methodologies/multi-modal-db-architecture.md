@@ -93,7 +93,7 @@ Empirical testing with full Steam catalog demonstrates measurable improvements.
 | **Semantic Search** | Not possible | ~0.04s (HNSW index) | **New capability** |
 | **Cross-Genre Discovery** | ~45s (nested loops) | ~0.21s (optimized join) | **214x faster** |
 
-*Benchmarks conducted on PostgreSQL 16.10 with optimized indexes, full 239,664 application dataset (historical benchmark record; the collection database measured 16.14 on 2026-08-03, and figures are not re-verified here)*
+*Benchmarks conducted on PostgreSQL 16.10 with optimized indexes, full 239,664 application dataset (historical benchmark record from the release-era server, which the release archive's `dump.toc` also records as 16.10; the server was later upgraded and measured 16.14 on 2026-08-03; figures are not re-verified here)*
 
 > **Implementation note (2026-11-13):** the SQL DDL in sections 3 and 4 is
 > the *design proposal* from development, kept for methodology transparency.

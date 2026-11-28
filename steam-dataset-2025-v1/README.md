@@ -122,15 +122,31 @@ print(f"Loaded {len(games)} games spanning {games['release_year'].max() - games[
 <details>
 <summary><strong>Advanced: Restore PostgreSQL Database</strong></summary>
 
+**This block is not test-restored.** It has not been run against the
+published archive. It needs PostgreSQL 16 or newer (the archive was dumped
+from PostgreSQL 16.10) with the pgvector extension installed on the server.
+The archive's objects are owned by the roles `steam_user`,
+`clusteradmin_pg01` and `postgres`, so a plain `pg_restore` errors on missing
+roles; `--no-owner --no-privileges` skips ownership and grants (or create
+those roles first).
+
 ```bash
-# Install PostgreSQL 16+ and pgvector extension
+# Install PostgreSQL 16 or newer and the pgvector extension package
 sudo apt-get install postgresql-16 postgresql-16-pgvector
 
-# Create database
-createdb steam_dataset_2025
+# Extract the package (7,204,002,678-byte ZIP). It contains one folder:
+#   steam_dataset_2025_power_users/steam_dataset_20250929.dump  (custom format)
+#   steam_dataset_2025_power_users/dump.toc
+#   steam_dataset_2025_power_users/pg_dump.log
+unzip steam_dataset_2025_power_users_dump_v1.zip
 
-# Restore dump (adjust path to your download)
-pg_restore -d steam_dataset_2025 steam_dataset_2025_full.dump
+# Create the database and the vector extension
+createdb steam_dataset_2025
+psql -d steam_dataset_2025 -c "CREATE EXTENSION IF NOT EXISTS vector;"
+
+# Restore without the original owners and grants
+pg_restore --no-owner --no-privileges -d steam_dataset_2025 \
+  steam_dataset_2025_power_users/steam_dataset_20250929.dump
 
 # Query with semantic search
 psql steam_dataset_2025 -c "
@@ -328,7 +344,7 @@ For user convenience, frequently-queried fields are materialized from JSONB:
 
 **Raw Collection Outcome:** 239,341 successes across 262,791 retained result records (record grain; not an HTTP-attempt or catalog-coverage rate)
 
-**Infrastructure:** Proxmox Astronomy Lab with PostgreSQL (collection database 16.14, measured 2026-08-03; build-time NVIDIA A4000 GPU note)
+**Infrastructure:** Proxmox Astronomy Lab with PostgreSQL (release dumped from 16.10 per the archive's `dump.toc`; the server was later measured 16.14 on 2026-08-03; build-time NVIDIA A4000 GPU note)
 
 ### **Quality Assurance**
 
@@ -401,8 +417,8 @@ https://doi.org/10.5281/zenodo.17266922
 
 ### **Database**
 
-- **Engine:** PostgreSQL 16 (collection database 16.14, measured 2026-08-03; Ubuntu 24.04)
-- **Extension:** pgvector v0.8.0
+- **Engine:** PostgreSQL 16 (release dumped from 16.10 per the archive's `dump.toc`; the server was later measured 16.14 on 2026-08-03; Ubuntu 24.04)
+- **Extension:** pgvector (0.8.0 observed 2026-08-03; the release archive does not record its version)
 - **Storage:** Samsung PM983 1.92TB NVMe
 - **Performance:** ~205K TPS read-only, ~21K TPS durable writes
 

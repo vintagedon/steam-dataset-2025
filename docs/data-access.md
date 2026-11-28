@@ -331,13 +331,21 @@ print(recommendations)
 
 A verified schema reference for the packaged dump is deferred (see
 [schema-provenance.json](release-1.0.1/schema-provenance.json)); the command
-shape below is indicative and no restore guarantee is advertised. The dump
-itself is `steam_dataset_2025_power_users_dump_v1.zip` (7,204,002,678 bytes).
+shape below is indicative, it is not test-restored, and no restore guarantee
+is advertised. The dump itself is `steam_dataset_2025_power_users_dump_v1.zip`
+(7,204,002,678 bytes). It holds
+`steam_dataset_2025_power_users/steam_dataset_20250929.dump` (custom format,
+dumped from PostgreSQL 16.10), `dump.toc` and `pg_dump.log`. Objects are
+owned by `steam_user`, `clusteradmin_pg01` and `postgres`, so restore with
+`--no-owner --no-privileges` unless those roles exist. The same commands
+appear in the [v1 package README](../steam-dataset-2025-v1/README.md).
 
 ```bash
-# Prerequisites: PostgreSQL 16+ with pgvector extension
-
-# Restore the power-user dump package contents per the package's own README
+# Prerequisites: PostgreSQL 16 or newer with the pgvector extension installed
+unzip steam_dataset_2025_power_users_dump_v1.zip
+createdb steam_dataset_2025
+psql -d steam_dataset_2025 -c "CREATE EXTENSION IF NOT EXISTS vector;"
+pg_restore --no-owner --no-privileges -d steam_dataset_2025 steam_dataset_2025_power_users/steam_dataset_20250929.dump
 
 # Verify against the packaging-time record:
 # applications: 239,664 rows (58 columns)

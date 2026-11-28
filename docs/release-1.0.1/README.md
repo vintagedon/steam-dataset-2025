@@ -68,8 +68,8 @@ real objects hash to:
 
 **Sample population.** These are the 5K-era collection artifacts
 (2025-08-31 run for games, 2025-09-01 merge for reviews): 8,711 sampled
-applications, of which the games run reports 5,000 successful detail
-fetches. This is **not** the 239,664-application release population, and
+applications, of which 7,967 have successful appdetails records and 5,000
+of those are type `game`. This is **not** the 239,664-application release population, and
 nothing below extrapolates to it.
 
 **Reproduce it** (Python 3.9+, stdlib only). Run both commands from the

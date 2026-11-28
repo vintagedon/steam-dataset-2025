@@ -192,8 +192,8 @@ steam-dataset-2025/
 
 ### **Database & Storage**
 
-- **PostgreSQL 16** - Production database (collection database measured at 16.14, 2026-08-03)
-- **pgvector 0.8.0** - Vector similarity search with HNSW indexes (measured 2026-08-03)
+- **PostgreSQL 16** - Production database; the release was dumped from PostgreSQL 16.10 (the archive's own `dump.toc`, 2025-09-29); the server was later measured at 16.14 on 2026-08-03
+- **pgvector** - Vector similarity search with HNSW indexes (0.8.0 observed on the server on 2026-08-03; the archive does not record the release-time pgvector version)
 - **JSONB** - Flexible semi-structured data storage preserving API responses
 - **Materialized Views** - Performance optimization for common query patterns
 

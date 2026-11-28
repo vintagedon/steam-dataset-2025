@@ -66,8 +66,8 @@ This directory organizes five core methodology documents covering the complete d
 ### **2.2 External Dependencies**
 
 - **[Steam Web API](https://steamcommunity.com/dev)** - Official Valve API providing all source data; API key required for collection
-- **[PostgreSQL 16](https://www.postgresql.org/docs/16/)** - Database engine with JSONB and array support (collection database measured 16.14, 2026-08-03)
-- **[pgvector v0.8.0](https://github.com/pgvector/pgvector)** - Vector operations extension for semantic search
+- **[PostgreSQL 16](https://www.postgresql.org/docs/16/)** - Database engine with JSONB and array support (release dumped from 16.10 per the archive's `dump.toc`; the server later measured 16.14 on 2026-08-03)
+- **[pgvector](https://github.com/pgvector/pgvector)** - Vector operations extension for semantic search (0.8.0 observed on the server 2026-08-03; release-time version not recorded in the archive)
 - **[sentence-transformers](https://www.sbert.net/)** - Python library for generating text embeddings
 
 ---
