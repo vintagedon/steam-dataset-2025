@@ -1,6 +1,6 @@
 ---
 title: "Steam Dataset 2025 — Release 1.0.1 PR review corrections"
-description: "Per-finding record of the verified corrections applied to PR #6 (DS-2) — the seven November 13 review corrections and the November 22 sample-outcome correction — their public verification, and the open review questions for the maintainer"
+description: "Per-finding record of the verified corrections applied to PR #6 (DS-2) — the seven November 13 review corrections, the November 22 sample-outcome correction and the November 28 review-sampling and release-fact corrections — their public verification, and the open review questions for the maintainer"
 author: "VintageDon (https://github.com/vintagedon/)"
 date: "2026-11-13"
 version: "1.0.1-docs"
@@ -230,6 +230,198 @@ fails against reviewed head `ab90945ea2811e85dd727e19f85d23c117e88da4`
 (exit 1, citing the old "5,000/8,711" cell) and passes against this repair
 (exit 0).
 
+## Review sampling and release facts — F25-02 to F25-06 (2026-11-28, amendment Spec 01c)
+
+Applied on top of reviewed head `e6dc9614eb2e96765d172c95f373ea65f99cda66`
+by gate commits `43d712b19fedf051818d0f6dbe0bdd922f81853a` (A3.1, review
+sampling and purchase type) and `cb819ffaf4c03a9f1fe86baaa61fa86da4dced8b`
+(A3.2, release version facts and restore block). Three kinds of evidence are
+kept apart below: what the retained request code proves, what the saved 5K-run
+sample shows at its own grain, and what Valve's current documentation says.
+The documentation interprets omitted request filters; it does not prove that
+every 2025 response came from today's server implementation.
+
+### Review sampling — F25-02
+
+**Finding.** About ten public places described the review corpus as "up to
+100 most recent reviews per covered application" (root `README.md` twice,
+`docs/citation.md`, `docs/data-access.md`, `docs/limitations.md` twice,
+`collection-outcomes.json`, `known-limitations.md`,
+`steam-dataset-2025-v1/README.md`), and `data/README.md` said "10 recent
+reviews per application". Nothing in the collector asks for recency.
+
+**Evidence.** The collector
+(`work-logs/06-full-data-set-import/collect_full_reviews.py:134`; the same
+URL in `work-logs/04-postgresql-schema-analysis/04-06-reviews-enrichment-script.py:128`
+and `04-07-db-reviews-enrichment-script.py:116`) makes one request per
+application to
+`https://store.steampowered.com/appreviews/{appid}?json=1&num_per_page=100&language=all`,
+with no `filter`, `day_range`, `purchase_type` or `cursor`. Valve's
+[getreviews page](https://partner.steamgames.com/doc/store/getreviews)
+(retrieved 2026-11-28) marks this endpoint deprecated in favor of
+[IUserReviewsService/GetAppReviews](https://partner.steamgames.com/doc/webapi/IUserReviewsService),
+which takes the same filters. There, an omitted `filter` means the Helpful
+sort, which widens `day_range` (default 30 days) until it finds reviews.
+
+In the retained sample (`data/01_raw/steam_2025_5k-dataset-reviews_20250901.json.gz`,
+SHA-256 `2be129e154505381c77800ca96ea11f09b8db96ddbd2db935c8421cbb4c35a8c`;
+8,711 application records, 37,778 reviews, newest created 2025-09-01): of
+the 453 applications with at least 300 query-total reviews, 229 (50.6%)
+returned 9 or fewer and 65 (14.3%) returned 100. Of the 401 that returned two
+or more, 39 (9.7%) were ordered newest-first by `timestamp_created`, and none
+of the 65 full pages was. (Counting pages of 0 or 1 review as trivially
+ordered gives 91 of 453, about one in five.) For the ten largest titles, the
+oldest returned review falls 28.5 to 35.2 days before the sample's newest
+review. These are sample-grain figures, not measurements of the
+1,048,148-review release.
+
+**Change.** Every site now describes the first page, up to 100 reviews, of
+Steam's default helpfulness ranking within a recent window, all languages:
+not a recency sample and not complete. `known-limitations.md` separates the
+three evidence classes; `collection-outcomes.json` records the request
+template, omitted parameters, documented defaults with retrieval date, and
+the sample-grain evidence under an explicit grain label.
+
+**Remaining uses of the phrase, each unrelated to review sampling.**
+`steam-dataset-2025-v1/DATASET_CARD.md` line 197 compares the age of other
+public datasets; `work-logs/07-vector-embeddings/README.md` line 31 is a
+historical app-record deduplication rule. The only other occurrence is the
+quoted finding above.
+
+### Steam-purchase reviews only — F25-03
+
+**Finding.** No public document said that non-Steam-purchase reviews are
+excluded.
+
+**Evidence.** The collector omits `purchase_type`; Valve documents its
+default as Steam purchases only. All 37,778 reviews in the retained sample
+have `steam_purchase` true (439 of them also have `received_for_free`
+true). This is the documented default, corroborated by the sample. It is not
+a census of the full published corpus.
+
+**Change.** New "Steam-purchase reviews only" limitation in
+[known-limitations.md](known-limitations.md#steam-purchase-reviews-only),
+`purchase_type_limitation` in the `review_corpus` entry of
+[collection-outcomes.json](collection-outcomes.json), and purchase-type and
+language rows in `docs/limitations.md`.
+
+**Reproduce F25-02/F25-03 from the repository alone** (Python 3.9+, stdlib):
+
+```bash
+wget -O steam_2025_5k-dataset-reviews_20250901.json.gz \
+  https://media.githubusercontent.com/media/vintagedon/steam-dataset-2025/main/data/01_raw/steam_2025_5k-dataset-reviews_20250901.json.gz
+sha256sum steam_2025_5k-dataset-reviews_20250901.json.gz
+# 2be129e154505381c77800ca96ea11f09b8db96ddbd2db935c8421cbb4c35a8c
+python3 - <<'EOF'
+import gzip, json
+recs = json.load(gzip.open('steam_2025_5k-dataset-reviews_20250901.json.gz'))['reviews']
+big = [r['review_data'] for r in recs if r['review_data']['query_summary'].get('total_reviews', 0) >= 300]
+n = [len(d.get('reviews') or []) for d in big]
+two = [d['reviews'] for d in big if len(d.get('reviews') or []) >= 2]
+nf = sum(all(a['timestamp_created'] >= b['timestamp_created'] for a, b in zip(p, p[1:])) for p in two)
+allr = [x for r in recs for x in (r['review_data'].get('reviews') or [])]
+print(len(big), sum(k <= 9 for k in n), sum(k == 100 for k in n), nf, len(two), len(allr), sum(x['steam_purchase'] for x in allr))
+EOF
+# 453 229 65 39 401 37778 37778
+```
+
+### Release PostgreSQL version — F25-04
+
+**Finding.** An earlier revision of `known-limitations.md` said statements of
+16.10 were wrong, and the root README, `docs/citation.md`,
+`docs/infrastructure.md`, `docs/methodologies/README.md` and
+`steam-dataset-2025-v1/DATASET_CARD.md` presented 16.14 (the later 2026-08-03
+measurement) as the collection database version, while `steam-dataset-2025-v1/DATA_DICTIONARY.md` still said
+16.10.
+
+**Evidence.** A bounded range read of the official record's
+`steam_dataset_2025_power_users_dump_v1.zip` (2026-11-28; 7 requests, each
+HTTP 206 with the requested `Content-Range`, 72,236 bytes in total, no full
+download) read the ZIP64 end records, the three-entry central directory, the
+`dump.toc` and `pg_dump.log` members and the first 4 KiB of the `.dump`
+member. Both small members decompress to the CRC-32 and size in the central
+directory (`dump.toc` `105bfc82`, 9,110 bytes; `pg_dump.log` `ac01050b`,
+2,797 bytes). `dump.toc` records "Dumped from database version: 16.10" and
+"Dumped by pg_dump version: 16.10", archive created 2025-09-29 19:22:22 EDT,
+format CUSTOM, database `steamfull`. The `.dump` header (`PGDMP`, archive
+format 1.15) carries the same two version strings. 16.14 is the same server,
+upgraded, as measured on 2026-08-03.
+
+The archive has a `vector` extension entry with no version, so the
+release-time pgvector version is unverified from the artifact. 0.8.0 is a
+2026-08-03 server observation. The packaging-time report
+`work-logs/11-packaging-the-release/schema_analysis_report.md` (generated
+2025-09-29 09:03 UTC on `steamfull`) also lists v0.8.0, which corroborates
+but does not verify the dumped extension.
+
+**Change.** Release-time statements now say 16.10 with the archive as the
+source; later-server statements say 16.14 with the 2026-08-03 date; pgvector
+is labeled accordingly. Every remaining 16.10 or 16.14 in current public
+documents fits one of those two roles; the 16.10 values in historical
+`work-logs/` phase records describe the release-era server and are
+unchanged.
+
+**Register verdicts reversed or narrowed.** In the maintainer's internal
+claim register (not published), the November 13 truth-patch verdicts
+**C-010, C-031, C-050, C-071, C-080, C-090 and C-101** treated 16.14, the
+2026-08-03 measurement, as the release's database version and marked 16.10 statements contradicted or partly
+contradicted. For the release, this
+artifact evidence reverses them: 16.10 is the release-time version and 16.14
+is a later, dated server fact. Where those verdicts also covered pgvector
+0.8.0 (C-031, C-071), they are narrowed to a 2026-08-03 server observation
+with the release-time version unverified.
+
+**Reproduce from the official record** (the record is immutable, so the byte
+offsets are stable):
+
+```bash
+URL='https://zenodo.org/records/17266923/files/steam_dataset_2025_power_users_dump_v1.zip?download=1'
+curl -sS -r 7204000413-7204002258 -o toc.deflate -w '%{http_code}\n' "$URL"   # 206
+sha256sum toc.deflate
+# 28ed4d803dc401f4fff695ccef2720b06496719d9e4bd8075daf403b2d748edd
+python3 -c "import zlib;d=zlib.decompress(open('toc.deflate','rb').read(),-15);print(len(d),format(zlib.crc32(d),'08x'));print(d.decode().splitlines()[9])"
+# 9110 105bfc82
+# ;     Dumped from database version: 16.10 (Ubuntu 16.10-1.pgdg24.04+1)
+```
+
+### Restore instructions — F25-05
+
+**Finding.** `steam-dataset-2025-v1/README.md` ran
+`pg_restore -d steam_dataset_2025 steam_dataset_2025_full.dump`. No such file
+exists in the package.
+
+**Evidence.** The central directory lists
+`steam_dataset_2025_power_users/steam_dataset_20250929.dump`, `dump.toc` and
+`pg_dump.log`. The TOC's objects are owned by `steam_user` (114 entries),
+`postgres` (5) and `clusteradmin_pg01` (2), so a plain restore errors on
+missing roles, and the archive includes the `vector` extension.
+
+**Change.** The v1 README block now unzips the package, names the real member
+path, creates the `vector` extension, restores with
+`--no-owner --no-privileges`, requires PostgreSQL 16 or newer, and is
+labeled not test-restored. `docs/data-access.md` carries the same commands.
+No restore was attempted.
+
+### Leftover sample count — F25-06
+
+**Finding.** `docs/release-1.0.1/README.md` said "the games run reports
+5,000 successful detail fetches".
+
+**Change.** It now uses the Spec 01b grain: of 8,711 sampled applications,
+7,967 have successful appdetails records and 5,000 of those are type `game`
+(reproduction in the F25-01 section above).
+
+### Validation
+
+An adversarial validator checks each claim family on the public
+documentation surface: no recency-sampling claim; the corrected
+description at every named site; the Steam-purchase limitation; a release or
+dump role for every 16.10 and a 2026-08-03 later-server date for every 16.14; the
+release-time pgvector version unverified; the restore block's member path,
+flags, extension, version requirement and label; and the F25-06 grain. At
+reviewed head `e6dc961` it fails gate A3.1 with 23 failures and gate A3.2
+with 25 (exit 1). It passes both gates against the repair (exit 0).
+
 ## Deferred lane (unchanged by these corrections)
 
 The dump/schema deferrals recorded by the parent change remain: verified dump
@@ -239,14 +431,19 @@ acquisition/decoding was unavailable, so released-population fields in
 extraction deferral and its unblock conditions, and the 481-row difference
 between raw unique successful AppIDs (239,183) and packaged application rows
 (239,664) remains unresolved with no asserted cause. Nothing in this repair
-reopens Q-03 or claims the difference resolved.
+reopens Q-03 or claims the difference resolved. The bounded F25-04/F25-05
+range read (end records, central directory, two small members and a 4 KiB
+prefix) is not a dump acquisition or decode and does not lift these
+deferrals.
 
 ## Review questions
 
-These remain maintainer decisions; neither answer is inferred from the
+These remain maintainer decisions; no answer is inferred from the
 verifications above.
 
 - **D25-01:** Accept these corrections on PR #6?
 - **D25-02:** Accept retaining the existing dump/schema deferrals?
 - **D25-03:** Accept the sample-outcome correction (F25-01), aligning
   `data/README.md` with the measured 7,967/8,711 record-grain outcome?
+- **D25-04:** Accept the review-sampling and release-fact corrections
+  (F25-02 to F25-06)? Yes / No.
