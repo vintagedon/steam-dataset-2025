@@ -292,7 +292,7 @@ Temporal Considerations:
 Known Constraints:
 
 - 🌍 Geographic Bias: Collection from US-based infrastructure
-- 📝 Review Sampling: Limited to 10 recent reviews per application
+- 📝 Review Sampling: one request per application returning the first page (up to 100) of Steam's default helpfulness ranking within a recent window, Steam-purchase reviews only; not a recency sample (in the 5K-run sample, half of the apps with at least 300 query-total reviews returned 9 or fewer)
 - 🎮 Content Coverage: 9.4% of Steam catalog missing due to API limitations
 - 💡 See [Known Limitations](../docs/limitations.md) for complete analysis
 

@@ -362,7 +362,7 @@ grain and denominators live in [collection-outcomes.json](release-1.0.1/collecti
 | **Successful retrievals** | 239,341 | record-level (91.0766% of result records) |
 | **Failed records** | 23,450 | record-level; requested AppID not retained in failure records |
 | **Unique successful AppIDs** | 239,183 | distinct applications in the raw corpus |
-| **User Reviews (packaged)** | 1,048,148 | bounded sample, up to 100 most recent per covered application |
+| **User Reviews (packaged)** | 1,048,148 | bounded sample: first page (up to 100) of Steam's default helpfulness ranking within a recent window per covered application, all languages, Steam-purchase reviews only; not a recency sample |
 
 The record-level fraction is not HTTP request success and not catalog coverage.
 

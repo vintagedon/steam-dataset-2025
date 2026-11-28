@@ -68,7 +68,7 @@ Comprehensive statistics from full dataset collection demonstrate API reliabilit
 | **Failed records** | 23,450 | record grain; requested AppID not retained |
 | **Unique successful AppIDs** | 239,183 | distinct applications in the raw corpus |
 | **Duplicate success records** | 158 | repeated AppIDs among successes |
-| **Review rows (packaged)** | 1,048,148 | bounded sample, up to 100 most recent per covered application |
+| **Review rows (packaged)** | 1,048,148 | bounded sample: first page (up to 100) of Steam's default helpfulness ranking within a recent window per covered application; Steam-purchase reviews only; not a recency sample |
 | **Vector embeddings (packaged)** | 239,664 applications + 1,048,148 reviews | 100% non-null (measured 2026-08-03) |
 
 #### **Success Metric Context**
@@ -180,7 +180,9 @@ Review collection represents sample of available reviews at collection time, not
 
 | **Parameter** | **Setting** | **Impact** |
 |---------------|-------------|------------|
-| **Reviews per Application** | Up to 100 most recent | Bounded, point-in-time |
+| **Reviews per Application** | One request: first page, up to 100, of Steam's default helpfulness ranking within a recent window | Bounded, point-in-time; not a recency sample. In the retained 5K-run sample, half of the apps with at least 300 query-total reviews returned 9 or fewer |
+| **Purchase type** | Filter omitted; Steam's documented default is Steam purchases only | Reviews from keys and other non-Steam purchases are excluded |
+| **Languages** | `language=all` requested | Package language composition unverified |
 | **Review Count** | 1,048,148 total | Large but not exhaustive |
 | **Coverage** | 117,311 applications with ≥1 review (measured 2026-08-03) | Not all applications have reviews |
 | **Temporal Coverage** | Sample of available reviews at collection time | Not a complete historical corpus |

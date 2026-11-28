@@ -44,7 +44,7 @@ Steam Dataset 2025 moves beyond traditional CSV exports to enable semantic searc
 | **Metric** | **Value** | **Notes** |
 |------------|-----------|--------------|
 | **Total Applications** | 239,664 | Packaged database rows (packaging-time record) |
-| **User Reviews** | 1,048,148 | Bounded sample: up to 100 most recent reviews per covered application |
+| **User Reviews** | 1,048,148 | Bounded sample: one request per covered application returning the first page (up to 100) of Steam's default helpfulness ranking within a recent window, all languages, Steam-purchase reviews only; not a recency sample and not complete ([details](docs/release-1.0.1/known-limitations.md#review-corpus-is-a-bounded-sample-not-a-complete-history)) |
 | **Developers** | 101,226 | Distinct developer entities (packaging-time record) |
 | **Publishers** | 85,699 | Distinct publisher entities (packaging-time record) |
 | **Release Dates** | 1969–9998 as recorded | Includes Steam sentinel/outlier values; filter explicitly for temporal analysis |
@@ -577,7 +577,7 @@ This dataset follows academic standards for transparency and reproducibility:
 ### **Largest Public Steam Dataset**
 
 - **239,664 applications** vs typical datasets of 6K-11K
-- **1,048,148 reviews** in a bounded per-application sample (up to 100 most recent per covered app)
+- **1,048,148 reviews** in a bounded per-application sample (first page, up to 100, of Steam's default helpfulness ranking within a recent window; Steam-purchase reviews only; not a recency sample)
 - **Recorded platform history** with release dates as Steam reports them (explicit filtering required; see [known limitations](docs/release-1.0.1/known-limitations.md))
 
 ### **First Multi-Modal Architecture**

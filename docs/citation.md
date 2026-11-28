@@ -348,7 +348,7 @@ Current release includes four official packages (sizes verified against the Zeno
 
 - **Raw collection outcome:** 239,341 successful retrievals across 262,791 retained result records (record-level; see [collection-outcomes.json](release-1.0.1/collection-outcomes.json))
 - **Data Completeness:** metadata fields carry meaningful NULLs (missing values are never defaulted); see the known-limitations reference
-- **Review Coverage:** bounded sample of up to 100 most recent reviews per covered application
+- **Review Coverage:** bounded sample per covered application: the first page (up to 100) of Steam's default helpfulness ranking within a recent window, all languages, Steam-purchase reviews only; not a recency sample and not complete
 
 ### **5.4 Version Citation Guidelines**
 

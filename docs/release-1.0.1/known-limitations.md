@@ -59,16 +59,58 @@ asserted for the 481-row difference.
 
 ## Review corpus is a bounded sample, not a complete history
 
-Reviews were collected as a bounded per-application sample: up to the 100
-most recent reviews per covered application, covering 117,311 applications
-(dated 2026-08-03 measurement). The retained collector requested
-`language=all`; that request does not measure the packaged corpus's language
-composition, which remains unverified pending dump/CSV verification. The
-corpus is not a complete historical review archive, and "complete historical
-coverage" claims have been removed.
-Review records include author account identifiers (`author_steamid`); the
-reuse decision for unchanged packages is tracked separately and is not
-settled here.
+Reviews were collected as a bounded per-application sample covering 117,311
+applications (dated 2026-08-03 measurement). Each covered application holds
+the first page, up to 100 reviews, of Steam's default helpfulness ranking
+within a recent window, in all languages. It is not a recency sample of the
+newest reviews, and it is not a complete historical review archive; "complete
+historical coverage" claims and the earlier recency-sample description have
+been removed. Three kinds of evidence support this, and they are kept apart:
+
+- **What the retained request proves.** The collector
+  (`work-logs/06-full-data-set-import/collect_full_reviews.py`, line 134; the
+  5K-era scripts in `work-logs/04-postgresql-schema-analysis/` use the same
+  URL) sends one request per application to
+  `https://store.steampowered.com/appreviews/{appid}?json=1&num_per_page=100&language=all`.
+  It sets no `filter`, `day_range`, `purchase_type` or `cursor`, so it never
+  pages past the first response.
+- **What Steam's current documentation says** (retrieved 2026-11-28).
+  [User Reviews - Get List](https://partner.steamgames.com/doc/store/getreviews)
+  marks the `appreviews` endpoint deprecated and points to
+  [IUserReviewsService/GetAppReviews](https://partner.steamgames.com/doc/webapi/IUserReviewsService),
+  which "takes the same filters". There, an omitted `filter` defaults to the
+  Helpful sort, which "widens day_range until it finds results"; `day_range`
+  defaults to 30 days; `purchase_type` defaults to Steam purchases. This is
+  today's documentation. It explains the omitted filters but does not prove
+  that every 2025 response came from today's implementation.
+- **What the saved sample shows.** In the retained 5K-run sample
+  (`data/01_raw/steam_2025_5k-dataset-reviews_20250901.json.gz`, 8,711
+  application records, 37,778 returned reviews, newest review created
+  2025-09-01), 453 applications had at least 300 query-total reviews. Of
+  those, 229 (50.6%) returned 9 or fewer reviews and 65 (14.3%) returned a
+  full page of 100. Among the 401 with two or more returned reviews, 39
+  (9.7%) came back newest-first by `timestamp_created`; none of the 65 full
+  pages did. For the ten largest titles, returned reviews span roughly the 30
+  days before the sample's newest review. These are sample-grain
+  measurements; they are not measurements of the published 1,048,148-review
+  corpus.
+
+The collector requested `language=all`; that request does not measure the
+packaged corpus's language composition, which remains unverified pending
+dump/CSV verification. Review records include author account identifiers
+(`author_steamid`); the reuse decision for unchanged packages is tracked
+separately and is not settled here.
+
+### Steam-purchase reviews only
+
+Because the collector omitted `purchase_type`, Steam's documented default
+applies: only reviews by users who bought the application on Steam. Reviews
+written by users who activated a key bought elsewhere, or who otherwise did
+not purchase on Steam, are excluded. Every one of the 37,778 reviews in the
+retained 5K-run sample has `steam_purchase` true (439 also have
+`received_for_free` true). That corroborates the documented default for the
+sample; it is not a census of the full published corpus. Analyses of review
+sentiment or volume should not be read as covering all reviewers.
 
 ## Temporal range
 

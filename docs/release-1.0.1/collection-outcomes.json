@@ -112,6 +112,36 @@
     "description": "Review corpus character",
     "state": "corroborated-by-packaging-record; sampling bound from dated 2026-08-03 measurement",
     "loaded_reviews": 1048148,
-    "sampling": "Bounded per-application sample (up to 100 most recent reviews per covered application, requested with language=all; 117,311 covered applications per the 2026-08-03 read-only measurement), not a complete historical corpus. language=all is a collection-request fact, not a distribution measurement: the packaged corpus's language composition is unverified pending dump/CSV verification."
+    "sampling": "Bounded per-application sample: one request per covered application returning the first page (up to 100) of Steam's default helpfulness ranking within a recent window, requested with language=all (117,311 covered applications per the 2026-08-03 read-only measurement). Not a recency sample and not a complete historical corpus. language=all is a collection-request fact, not a distribution measurement: the packaged corpus's language composition is unverified pending dump/CSV verification.",
+    "request": {
+      "url_template": "https://store.steampowered.com/appreviews/{appid}?json=1&num_per_page=100&language=all",
+      "source": "work-logs/06-full-data-set-import/collect_full_reviews.py:134",
+      "omitted_parameters": ["filter", "day_range", "purchase_type", "cursor"],
+      "requests_per_application": 1
+    },
+    "documented_defaults": {
+      "source": "https://partner.steamgames.com/doc/webapi/IUserReviewsService (appreviews deprecation notice at https://partner.steamgames.com/doc/store/getreviews)",
+      "retrieved": "2026-11-28",
+      "filter": "Helpful, widening day_range until results are found",
+      "day_range": 30,
+      "purchase_type": "Steam purchases only",
+      "caveat": "Current documentation interprets the omitted filters; it does not prove every 2025 response used today's implementation."
+    },
+    "purchase_type_limitation": "Steam-purchase reviews only: reviews by users who did not buy on Steam (for example key activations) are excluded by the documented purchase_type default. Corroborated in the retained 5K-run sample, not measured for the full published corpus.",
+    "sample_grain_evidence": {
+      "grain": "Retained 5K-run sample data/01_raw/steam_2025_5k-dataset-reviews_20250901.json.gz (SHA-256 2be129e154505381c77800ca96ea11f09b8db96ddbd2db935c8421cbb4c35a8c), 8,711 application records, newest review created 2025-09-01. Not the full published corpus.",
+      "measured": "2026-11-28",
+      "reviews_returned": 37778,
+      "apps_with_query_total_ge_300": 453,
+      "of_those_returned_le_9": 229,
+      "of_those_returned_100": 65,
+      "of_those_with_2plus_returned": 401,
+      "of_those_newest_first": 39,
+      "full_100_pages_newest_first": 0,
+      "steam_purchase_true": 37778,
+      "steam_purchase_false": 0,
+      "received_for_free_true": 439,
+      "largest_ten_titles_span_days_before_sample_newest": "28.5 to 35.2"
+    }
   }
 }

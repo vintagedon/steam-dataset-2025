@@ -46,7 +46,7 @@ The Steam Dataset 2025 is the most comprehensive and methodologically rigorous S
 | **Metric** | **Count** | **Details** |
 |------------|-----------|-------------|
 | **Total Applications** | 239,664 | Games, DLC, software, videos, tools |
-| **User Reviews** | 1,048,148 | Bounded sample: up to 100 most recent reviews per covered application; package language composition unverified pending dump/CSV verification |
+| **User Reviews** | 1,048,148 | Bounded sample: first page (up to 100) of Steam's default helpfulness ranking within a recent window per covered application, all languages, Steam-purchase reviews only; not a recency sample and not complete; package language composition unverified pending dump/CSV verification |
 | **Unique Developers** | 101,226 | Individual and studio developers |
 | **Unique Publishers** | 85,699 | Publishers across all content types |
 | **Genre Classifications** | 154 | Including multilingual variants |
