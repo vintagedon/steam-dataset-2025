@@ -228,7 +228,7 @@ The Steam Dataset 2025 was created to address critical gaps in existing gaming d
 1. **Master List Retrieval**: Fetch complete app list (263,890 total Steam IDs)
 2. **Rate-Limited Detail Collection**: Conservative 1.5s delays (17.3 requests/minute sustainable)
 3. **Collection Outcome**: 239,341 successful retrievals across 262,791 retained result records at record grain (91.0766%); failure causes are not attributable per application
-4. **Review Sampling**: 10 reviews per application for initial release
+4. **Review Sampling**: one request per application returning the first page (up to 100) of Steam's default helpfulness ranking within a recent window, all languages, Steam-purchase reviews only; not a recency sample and not complete ([details](../docs/release-1.0.1/known-limitations.md#review-corpus-is-a-bounded-sample-not-a-complete-history))
 5. **Data Validation**: Multi-phase integrity checks (RAVGV methodology)
 
 **API Response Preservation**:
@@ -362,7 +362,7 @@ Not applicable - dataset contains only API-sourced data and user-generated revie
 **Technical Limitations**:
 
 1. **Collection Coverage**: the raw corpus covers 239,183 unique AppIDs; the packaged database records 239,664 application rows, an unresolved 481-row difference (see known limitations)
-2. **Review Sampling**: Only 10 reviews per app in initial collection (not comprehensive review corpus)
+2. **Review Sampling**: one request per covered application returning the first page (up to 100) of Steam's default helpfulness ranking within a recent window; not a recency sample and not a comprehensive review corpus. Packaged rows average about 9 per covered application (1,048,148 across 117,311, 2026-08-03 measurement); that is an observed average, not a sampling parameter
 3. **PC Requirements Parsing**: ~85-90% accuracy due to inconsistent HTML formatting
 4. **Embedding Coverage**: Review embeddings prioritized for top 10K most-reviewed games
 5. **Snapshot Nature**: Data reflects Aug-Sep 2025 state; no historical price/review tracking

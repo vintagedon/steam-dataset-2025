@@ -116,7 +116,7 @@
     "request": {
       "url_template": "https://store.steampowered.com/appreviews/{appid}?json=1&num_per_page=100&language=all",
       "source": "work-logs/06-full-data-set-import/collect_full_reviews.py:134",
-      "omitted_parameters": ["filter", "day_range", "purchase_type", "cursor"],
+      "omitted_parameters": ["filter", "day_range", "purchase_type", "review_type", "cursor"],
       "requests_per_application": 1
     },
     "documented_defaults": {

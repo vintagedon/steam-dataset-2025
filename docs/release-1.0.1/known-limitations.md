@@ -72,8 +72,8 @@ been removed. Three kinds of evidence support this, and they are kept apart:
   5K-era scripts in `work-logs/04-postgresql-schema-analysis/` use the same
   URL) sends one request per application to
   `https://store.steampowered.com/appreviews/{appid}?json=1&num_per_page=100&language=all`.
-  It sets no `filter`, `day_range`, `purchase_type` or `cursor`, so it never
-  pages past the first response.
+  It sets no `filter`, `day_range`, `purchase_type`, `review_type` or
+  `cursor`, so it never pages past the first response.
 - **What Steam's current documentation says** (retrieved 2026-11-28).
   [User Reviews - Get List](https://partner.steamgames.com/doc/store/getreviews)
   marks the `appreviews` endpoint deprecated and points to

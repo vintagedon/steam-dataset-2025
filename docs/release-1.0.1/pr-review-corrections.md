@@ -422,6 +422,28 @@ flags, extension, version requirement and label; and the F25-06 grain. At
 reviewed head `e6dc961` it fails gate A3.1 with 23 failures and gate A3.2
 with 25 (exit 1). It passes both gates against the repair (exit 0).
 
+## Final items from the review of 3bc514d (2026-12-06)
+
+The automated review of closeout head `3bc514d` raised two items. Both are
+fixed in the commit that adds this section, under Don's approval of
+2026-12-06, which also approved merging this pull request.
+
+- **Dataset card sampling lines.** `steam-dataset-2025-v1/DATASET_CARD.md`
+  still said "10 reviews per application for initial release" (Collection
+  Methodology, item 4) and "Only 10 reviews per app in initial collection"
+  (Technical Limitations, item 2), so the F25-02 statement that every site
+  was corrected did not hold for that file. Both lines now carry the same
+  description as the other sites. The collector asked for up to 100 per
+  application; about 9 per covered application (1,048,148 across 117,311) is
+  an observed average, not a sampling parameter.
+- **`review_type` omitted.** The collector sets no `review_type` either. It
+  is now listed in `collection-outcomes.json` (`omitted_parameters`) and in
+  `known-limitations.md`. Valve's IUserReviewsService documentation gives
+  its default as all review types, so no published sampling claim changes.
+
+Approving the merge accepts these corrections, which answers D25-01 to
+D25-04 below.
+
 ## Deferred lane (unchanged by these corrections)
 
 The dump/schema deferrals recorded by the parent change remain: verified dump
