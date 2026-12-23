@@ -91,10 +91,12 @@ Select the data package matching your technical expertise and use case:
 
 | **Package** | **Format** | **Size** | **Best For** | **Technical Requirement** |
 |-------------|-----------|----------|--------------|---------------------------|
-| **[Notebook Data](#-notebook-data)** | CSV/NPY/Parquet | ~100 MB | Learning, visualization, portfolio projects | Python + pandas |
-| **[Accessibility CSVs](#data-packages-available)** | ZIP of CSVs | ~500 MB | Immediate analysis without database setup | Excel, R, pandas |
-| **[Power-User SQL](#data-packages-available)** | PostgreSQL dump | 4.2 GB compressed | Full database reproduction, advanced queries | PostgreSQL 16+ + pgvector |
-| **[AI Embeddings](#data-packages-available)** | NPY + CSV | ~900 MB | ML/AI applications without GPU access | PyTorch, TensorFlow, numpy |
+| **[Notebook Data](#-notebook-data)** | CSV/NPY/Parquet | 40.2 MB ZIP (release bundle, with docs and notebooks) | Learning, visualization, portfolio projects | Python + pandas |
+| **[Accessibility CSVs](#data-packages-available)** | ZIP of CSVs | 320.4 MB ZIP | Immediate analysis without database setup | Excel, R, pandas |
+| **[Power-User SQL](#data-packages-available)** | PostgreSQL dump | 7.20 GB ZIP | Full database reproduction, advanced queries | PostgreSQL 16+ + pgvector |
+| **[AI Embeddings](#data-packages-available)** | NPY + CSV | 4.87 GB ZIP | ML/AI applications without GPU access | PyTorch, TensorFlow, numpy |
+
+Sizes are the Zenodo v1.0.0 ZIP files as listed in the [artifact reference](../docs/release-1.0.1/artifact-reference.json).
 
 ### **Installation Examples**
 
@@ -390,7 +392,7 @@ Multi-layered validation following RAVGV (Request-Analyze-Verify-Generate-Valida
 
 | **Feature** | **Notebook Data** | **Accessibility CSV** | **Power-User SQL** | **AI Embeddings** |
 |-------------|-------------------|----------------------|-------------------|-------------------|
-| **Size** | ~100 MB | ~500 MB | 4.2 GB | ~900 MB |
+| **Size** | 40.2 MB ZIP (release bundle) | 320.4 MB ZIP | 7.20 GB ZIP | 4.87 GB ZIP |
 | **Format** | CSV/NPY/Parquet | ZIP of CSVs | PostgreSQL dump | NPY + CSV |
 | **Setup Time** | < 1 minute | < 5 minutes | 10-30 minutes | < 5 minutes |
 | **JSONB Access** | ❌ No | ❌ No | ✅ Yes | ❌ No |

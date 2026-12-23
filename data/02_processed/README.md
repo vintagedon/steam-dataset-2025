@@ -38,7 +38,9 @@ This section provides systematic access to all processed data files with enrichm
 
 | File | Processing Stage | Enhancement Type | Records | Size |
 |----------|---------------------|---------------------|-------------|----------|
-| [steam_2025_5k-dataset-enchriched_20250901.json.json](steam_2025_5k-dataset-enchriched_20250901.json.json) | Full enrichment pipeline | Validation + Features + Reviews integration | ~8,700+ | ~135 MB |
+| `steam_2025_5k-dataset-enriched_20250901.json` (not included) | Full enrichment pipeline | Validation + Features + Reviews integration | n/a | n/a |
+
+> **Not included.** The enriched 5K file was never committed to this repository. The raw 5K samples in [../01_raw/](../01_raw/README.md) are available.
 
 ### Processing Pipeline Overview
 
@@ -80,7 +82,7 @@ Visual representation of the processed data directory organization:
 
 ```markdown
 02_processed/
-├── 🧬 steam_2025_5k-dataset-enchriched_20250901.json.json  # Fully enriched dataset
+├── 🧬 steam_2025_5k-dataset-enriched_20250901.json        # Not included in this repository
 ├── 📋 README.md                                            # This file
 ├── 📊 [processing-reports...]                              # Validation and processing reports
 └── 🔍 [quality-metrics...]                                 # Data quality assessment results
