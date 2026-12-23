@@ -1,5 +1,7 @@
 # Steam Dataset 2025: Multi-Modal Gaming Analytics Platform
 
+> **Archived, December 2026.** This repository is read-only and no longer maintained. Version 1.0.0 stays available on [Zenodo](https://doi.org/10.5281/zenodo.17266923) and [Kaggle](https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics). Corrections to the published documentation are in [docs/release-1.0.1/](docs/release-1.0.1/README.md). A successor dataset, Steam Dataset 2026, is in development.
+
 > The first analytically-native Steam dataset employing multi-modal database architecture for advanced data science workflows. 239,664 applications with semantic search, graph analysis, and comprehensive metadata.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17266922.svg)](https://doi.org/10.5281/zenodo.17266922)

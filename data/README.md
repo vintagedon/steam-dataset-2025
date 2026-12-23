@@ -34,7 +34,7 @@ This section provides systematic navigation to all data files and subdirectories
 |----------|-----------------|------------|------------|
 | steam_2025_5k-dataset-games_20250831.json.gz | 5,000 game sample with complete metadata | Compressed JSON | ✅ Available |
 | steam_2025_5k-dataset-reviews_20250901.json.gz | Player reviews for sample games | Compressed JSON | ✅ Available |
-| steam_2025_5k-dataset-enriched_20250901.json | Processed sample with analytics enhancements | JSON | ✅ Available |
+| steam_2025_5k-dataset-enriched_20250901.json | Processed sample with analytics enhancements | JSON | ❌ Not included ([details](02_processed/README.md)) |
 
 ---
 
