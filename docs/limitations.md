@@ -324,9 +324,9 @@ Specific known issues affecting data accuracy or requiring special handling.
 
 #### **Review Totals for Free Games**
 
-- **Issue:** `recommendations_total` counts only reviews from Steam purchases, and is blank at 100 or fewer
-- **Impact:** Most free games look far less reviewed than they are, or show no value
-- **Mitigation:** Leave blanks as blanks, and don't rank or compare free games by this column ([details](release-1.0.1/known-limitations.md#recommendations_total-counts-steam-purchases-and-blank-means-100-or-fewer))
+- **Issue:** `recommendations_total` closely tracks reviews from Steam purchases, not all reviews, and is blank for most games
+- **Impact:** Free games can look far less reviewed than they are. A blank is an unknown value
+- **Mitigation:** Leave blanks blank, and don't rank or compare free games by this column ([details](release-1.0.1/known-limitations.md#recommendations_total-tracks-steam-purchase-reviews-and-a-blank-is-unknown))
 - **Affected Records:** All 18,994 free games; 425 have a value
 
 ---
@@ -492,7 +492,7 @@ Contextualizing limitations relative to other Steam datasets.
 | 1.0 | 2025-09-07 | Initial limitations documentation | VintageDon |
 | 2.0 | 2025-01-06 | Complete rewrite with final statistics and comprehensive analysis | VintageDon |
 | 2.1 | 2026-11-13 | Truth patch: measured record-level outcomes replace the 56% narrative; unsourced failure-cause, regional, currency, per-type success-rate and completeness tables removed or replaced with dated measurements; review corpus stated as bounded sample | VintageDon |
-| 2.2 | 2026-12-31 | Added 6.4: `recommendations_total` counts Steam purchases only and is blank at 100 or fewer | VintageDon |
+| 2.2 | 2026-12-31 | Added 6.4: `recommendations_total` tracks Steam-purchase reviews, and blanks stay unknown | VintageDon |
 
 ### **10.2 Authorship & Collaboration**
 
