@@ -112,6 +112,50 @@ retained 5K-run sample has `steam_purchase` true (439 also have
 sample; it is not a census of the full published corpus. Analyses of review
 sentiment or volume should not be read as covering all reviewers.
 
+### `recommendations_total` tracks Steam-purchase reviews, and a blank is unknown
+
+`recommendations_total` is a count that Steam's store sends with each game. In
+our 2025 data it closely tracks the number of reviews from people who bought
+the game on Steam. We found no Valve documentation that defines it, so treat
+that as an observation.
+
+For a free game, purchase reviews can be a small share of all reviews. Doki
+Doki Literature Club! shows 420 here, from 2025. In December 2026 Steam's
+store counted 237,020 reviews for it across all purchase types. Once Human is
+blank here, against 198,879. The dates differ, so these are examples and don't
+measure the 2025 gap.
+
+**Using it safely**
+
+- **Leave blanks blank.** Don't fill them with 0. Where we could check, a
+  blank nearly always went with 100 or fewer Steam-purchase reviews, but three
+  games had more, one of them 299.
+- **Don't rank free games by it, or compare free games with the rest.** Games
+  can move between free and paid, so free games may not be comparable with
+  each other either.
+- **For games not marked free, it is a close guide** to Steam-purchase
+  reviews. It isn't an exact count or a total.
+- **The released tables have no reliable all-purchase review total per game.**
+  Counting rows in `reviews` won't give one, because that table holds at most
+  100 per application, all marked as Steam purchases.
+
+**How this was checked (2026-12-30, repeated independently 2026-12-31).** The
+column was compared with the purchase-only totals Steam returned for 85,897
+games in the same 2025 collection.
+
+| Games | Over 100 purchase reviews | Column filled | 100 or fewer | Column filled |
+|---|---:|---:|---:|---:|
+| Marked free | 425 | 425 | 3,266 | 0 |
+| Not marked free | 19,420 | 19,417 | 62,786 | 6 |
+
+Nine games break the pattern: three are blank above 100, and six are filled at
+100 or fewer. The smallest value any game has in the column is 101. Where both
+numbers exist, 19,798 of 19,848 agree within 5%. They come from separate
+requests, so different collection times may explain some of the gaps. The
+other 64,382 games have no saved total and were not tested. The public 5K
+sample files hold both numbers and show a similar pattern, so anyone can
+repeat the check on that sample.
+
 ## Temporal range
 
 Release dates are stored as recorded by Steam. Unfiltered values span

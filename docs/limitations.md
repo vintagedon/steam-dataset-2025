@@ -4,8 +4,8 @@ description: "Comprehensive documentation of API constraints, missing data patte
 author: "VintageDon"
 orcid: "0009-0008-7695-4093"
 created: "2025-09-07"
-last_updated: "2026-11-13"
-version: "2.1"
+last_updated: "2026-12-31"
+version: "2.2"
 tags: ["limitations", "data-quality", "api-constraints", "academic-transparency", "reproducibility"]
 category: "documentation"
 status: "published"
@@ -320,6 +320,15 @@ Specific known issues affecting data accuracy or requiring special handling.
 - **Impact:** Entity resolution required for network analysis
 - **Affected Records:** Estimated ~5-10% name variation rate
 
+### **6.4 Review Totals**
+
+#### **Review Totals for Free Games**
+
+- **Issue:** `recommendations_total` closely tracks reviews from Steam purchases, not all reviews, and is blank for most games
+- **Impact:** Free games can look far less reviewed than they are. A blank is an unknown value
+- **Mitigation:** Leave blanks blank, and don't rank or compare free games by this column ([details](release-1.0.1/known-limitations.md#recommendations_total-tracks-steam-purchase-reviews-and-a-blank-is-unknown))
+- **Affected Records:** All 18,994 free games; 425 have a value
+
 ---
 
 ## 📈 **7. Research Applicability Assessment**
@@ -483,6 +492,7 @@ Contextualizing limitations relative to other Steam datasets.
 | 1.0 | 2025-09-07 | Initial limitations documentation | VintageDon |
 | 2.0 | 2025-01-06 | Complete rewrite with final statistics and comprehensive analysis | VintageDon |
 | 2.1 | 2026-11-13 | Truth patch: measured record-level outcomes replace the 56% narrative; unsourced failure-cause, regional, currency, per-type success-rate and completeness tables removed or replaced with dated measurements; review corpus stated as bounded sample | VintageDon |
+| 2.2 | 2026-12-31 | Added 6.4: `recommendations_total` tracks Steam-purchase reviews, and blanks stay unknown | VintageDon |
 
 ### **10.2 Authorship & Collaboration**
 
@@ -505,6 +515,6 @@ Contextualizing limitations relative to other Steam datasets.
 
 ---
 
-**Document Version:** 2.1 | **Last Updated:** 2026-11-13 | **Status:** Published
+**Document Version:** 2.2 | **Last Updated:** 2026-12-31 | **Status:** Published
 
 This document supports academic transparency and reproducible research practices
