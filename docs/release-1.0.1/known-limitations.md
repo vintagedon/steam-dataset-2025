@@ -112,6 +112,44 @@ retained 5K-run sample has `steam_purchase` true (439 also have
 sample; it is not a census of the full published corpus. Analyses of review
 sentiment or volume should not be read as covering all reviewers.
 
+### `recommendations_total` counts Steam purchases, and blank means 100 or fewer
+
+`recommendations_total` is the number of reviews from people who bought the
+game on Steam. Steam leaves it blank at 100 or fewer.
+
+Most people who review a free game never bought it, so the number is far too
+low for most free games. Doki Doki Literature Club! shows 420 here. Steam's
+store counted 237,020 reviews for it in December 2026. Once Human is blank
+here, against 198,879 in the store.
+
+**Using it safely**
+
+- **Don't fill blanks with 0.** Read a blank as "100 or fewer Steam-purchase
+  reviews".
+- **Don't rank free games by it, or compare free games with paid ones.** Games
+  that were once sold, such as PUBG, keep the reviews from those sales, so
+  free games can't be compared with each other either.
+- **It works for paid games** as a count of Steam-purchase reviews. Reviews
+  from keys bought elsewhere are left out.
+- **Nothing in v1.0.0 gives a free game's full review count.** Counting rows
+  in `reviews` won't either, because that table holds at most 100 per
+  application.
+
+**How this was checked (2026-12-30).** The column was compared with the
+purchase-only totals Steam returned for 85,897 games in the same 2025
+collection.
+
+| Games | Over 100 purchase reviews | Column filled | 100 or fewer | Column filled |
+|---|---:|---:|---:|---:|
+| Free | 425 | 425 | 3,266 | 0 |
+| Paid | 19,420 | 19,417 | 62,786 | 6 |
+
+Where both numbers exist, 19,798 of 19,848 agree within 5%. The two were
+collected at different times, which explains small differences. The other
+64,382 games have no saved total and were not tested. The public 5K sample
+files hold both numbers and show the same pattern, so anyone can repeat the
+check.
+
 ## Temporal range
 
 Release dates are stored as recorded by Steam. Unfiltered values span
